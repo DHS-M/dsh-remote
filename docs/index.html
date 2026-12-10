@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dsh-remote</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#121a2d; --ink:#eef3ff; --muted:#aab7d1; --accent:#78a9ff; --line:#273452; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:linear-gradient(145deg,#0b1020,#101a30 55%,#152542); color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+    main { max-width:980px; margin:0 auto; padding:64px 24px 80px; }
+    .eyebrow { color:var(--accent); letter-spacing:.14em; text-transform:uppercase; font-size:.78rem; font-weight:700; }
+    h1 { font-size:clamp(2.7rem,7vw,5.4rem); line-height:1; margin:14px 0 20px; }
+    h2 { margin-top:48px; font-size:1.55rem; }
+    p, li { color:var(--muted); }
+    .lead { font-size:1.2rem; max-width:720px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:32px; }
+    .card { background:rgba(18,26,45,.82); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .card strong { display:block; color:var(--ink); margin-bottom:6px; }
+    pre { overflow:auto; background:#080d18; border:1px solid var(--line); border-radius:12px; padding:18px; color:#d8e4ff; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    a { color:var(--accent); }
+    footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">DHS-M / remote packaging</div>
+  <h1>dsh-remote</h1>
+  <p class="lead">A provider-neutral remote distribution for DeepSeek Harness. Install a fresh patched checkout or apply the same safe, repeatable patch to an existing one.</p>
+  <div class="grid">
+    <div class="card"><strong>No official-provider gate</strong><span>Models are selected through the web settings/profile instead of a hardcoded DeepSeek credential flow.</span></div>
+    <div class="card"><strong>Remote-first UI</strong><span>Use the DSH web surface as the control plane for providers, sessions, plugins, and workspaces.</span></div>
+    <div class="card"><strong>Optional plugins</strong><span>Pair with the independent OpenCode Zen and anonymous Exa MCP plugin repository when appropriate.</span></div>
+  </div>
+  <h2>Install</h2>
+  <pre><code>curl -fsSL https://raw.githubusercontent.com/DHS-M/dsh-remote/main/install.sh | bash</code></pre>
+  <h2>Patch an existing checkout</h2>
+  <pre><code>./scripts/apply-remote-patch.sh /path/to/deepseek-harness</code></pre>
+  <p>Read the full instructions and safety notes in the <a href="https://github.com/DHS-M/dsh-remote#readme">README</a>.</p>
+  <h2>Related repositories</h2>
+  <ul>
+    <li><a href="https://github.com/DHS-M/dsh-opencode-zen">dsh-opencode-zen</a> — optional OpenCode-compatible model bridge and anonymous Exa MCP web-search plugin.</li>
+    <li><a href="https://github.com/DHS-M/dsh-official-modifier">dsh-official-modifier</a> — modifier workflow for an existing official DSH checkout.</li>
+    <li><a href="https://github.com/DHS-M/dsh-remote-web">dsh-remote-web</a> — remote web product documentation.</li>
+  </ul>
+  <footer>MIT-licensed packaging and documentation. DeepSeek Harness and third-party providers retain their own licenses, terms, quotas, and privacy policies.</footer>
+</main>
+</body>
+</html>
